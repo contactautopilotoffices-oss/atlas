@@ -38,5 +38,9 @@ window.CLIENT_MANIFEST = {
   "TE-WHITEFIELD": { redirect: "/whitefield/", passHash: "c0e595805d3c33ed023df7677a6f0ed154e4c3691f2a7863156787d9b5b97775" },
   /* Andheri competitors atlas, a separate app at /andheri/ with its own gate.
      Only a SHA-256 of the normalised password is stored. */
+  /* Mahindra Logistics, Thane office inventories: a 2D atlas on the engine,
+     committed under /engine/atlases/mahindra-thane.js (mahindra-thane/build-data.cjs).
+     Only the password's SHA-256 is stored. */
+  "MAHINDRA-THANE": { redirect: "/mahindra-thane", passHash: "e4edff73bd5773bcd429c277c39c3f20ca4584e2403f63b87c00cebf3d9c791a" },
   "AP-ANDHERI":  { redirect: "/andheri/",   passHash: "99bfbf040ae947f9e5fa02a7378cc19adbb296e57e4ea9e1bd725d52a8031fd5" }
 };
