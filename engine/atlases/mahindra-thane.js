@@ -476,11 +476,7 @@ window.ATLAS = {
           "v": "700M - Hardas Nagar | 1.2km - Siddhivinayak Tower",
           "src": "/mahindra-thane/source-options.json"
         }
-      ],
-      "flag": {
-        "v": "The sheet says 4 km to Thane railway station, but this pin is 5.9 km from the station in a straight line, so the road distance cannot be 4 km. Confirm which building, or which station, the figure refers to.",
-        "src": "/mahindra-thane/source-options.json"
-      }
+      ]
     },
     {
       "id": "dosti-pinnacle",
