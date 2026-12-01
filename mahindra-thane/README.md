@@ -25,7 +25,7 @@ The sheet carries no addresses or coordinates. Each pin was resolved on
 | Sunrise Business Park | Plot B-68, Road 16, Wagle Estate | 19.19169, 72.95239 | Place page (exa.ai) | poi |
 | Ace IT Park | Ace Signature IT Park, A-61/62 Road 22, Wagle Estate | 19.19601, 72.94959 | MahaRERA P51700053213 (via Square Yards) | building |
 | Highland Corporate Centre | Kapurbawdi junction, Ghodbunder Road | 19.21736, 72.98068 | Place page (exa.ai) | poi |
-| Lodha iThink | Lodha iThink, Kolshet | 19.23545, 72.98809 | OpenStreetMap way 948710696 | complex |
+| Lodha iThink | Lodha iThink Techno Campus, Pokhran Road 2 | 19.21136, 72.97148 | Place page (exa.ai) | poi |
 | Dosti Pinnacle | Dosti Pinnacle, Wagle Estate | 19.19926, 72.94859 | OpenStreetMap way 242824145 | complex |
 | Centurus | Centaurus, Hiranandani Business Park | 19.26165, 72.98745 | Place page (exa.ai) | poi |
 
@@ -33,6 +33,11 @@ Thane railway station: 19.18461, 72.97103 (OpenStreetMap way 37840710).
 
 Each pin is checked against the sheet's own road distance to Thane station.
 On 1 December 2026 the client corrected Lodha iThink to 4 km (the sheet said
-5.9 km). The Kolshet pin is 5.9 km from the station in a straight line, so the
-build prints a note; the card shows 4 km as given. Metro Line 4 stations are not drawn because their positions
+5.9 km). That also showed the first Lodha pin, an OpenStreetMap shape in
+Kolshet, was the wrong place: the campus is on Pokhran Road No. 2, 3.0 km
+from the station in a straight line. The pin was moved and the building now
+sits in the Pokharan Road 2 micro-market; the sheet's own locality (Kolshet)
+is still shown on its card.
+
+Metro Line 4 stations are not drawn because their positions
 are not yet sourced; the line is noted under "Getting to Thane".
