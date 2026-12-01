@@ -419,14 +419,14 @@ window.ATLAS = {
       "id": "lodha-ithink",
       "n": 7,
       "name": "Lodha iThink",
-      "lat": 19.2354459,
-      "lng": 72.9880942,
-      "precision": "complex",
-      "geoSrc": "https://www.openstreetmap.org/way/948710696",
-      "geoNote": "OpenStreetMap maps the campus as \"Lodha iThink\", Kolshet (centre of the area).",
-      "address": "Lodha iThink, Kolshet Road, Thane West",
+      "lat": 19.211359,
+      "lng": 72.971481,
+      "precision": "poi",
+      "geoSrc": "https://exa.ai/library/place/zj0wxtzczbs",
+      "geoNote": "Place page pin for Lodha iThink Techno Campus, Pokhran Road No. 2 (also listed at 19.2112, 72.9712 by tenants in the A Wing). The sheet files it under Kolshet.",
+      "address": "Lodha iThink Techno Campus, Off Pokhran Road No. 2, Eastern Express Highway, Thane West 400601",
       "locality": "Kolshet",
-      "micro": "kolshet",
+      "micro": "pokharan",
       "carpetArea": 17429,
       "railAsListed": "4km - Thane Railway Station",
       "reason": "10th floor · 17429 sq ft carpet · Warm shell · Commercial",
@@ -616,7 +616,7 @@ window.ATLAS = {
       "key": "pokharan",
       "label": "Pokharan Road 2",
       "name": "Pokharan Road No. 2",
-      "sub": "Gandhi Nagar / Vasant Vihar stretch"
+      "sub": "Gandhi Nagar, Vasant Vihar and the iThink campus off the Eastern Express Highway"
     },
     {
       "key": "kapurbawadi",
@@ -629,12 +629,6 @@ window.ATLAS = {
       "label": "Dhokali",
       "name": "Dhokali Naka",
       "sub": "Kolshet Road, off Ghodbunder Road"
-    },
-    {
-      "key": "kolshet",
-      "label": "Kolshet",
-      "name": "Kolshet Road",
-      "sub": "Between Dhokali and Balkum"
     },
     {
       "key": "hiranandani",

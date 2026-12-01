@@ -17,18 +17,17 @@ const geo = {
   'sunrise':       { lat: 19.191692,  lng: 72.952385,  precision: 'poi',      src: 'https://exa.ai/library/place/2rwl1yr3nc4', note: 'Place page pin for Sunrise Business Park, Road No. 16.', address: 'Sunrise Business Park, Plot B-68, Road No. 16, Wagle Industrial Estate, Thane West 400604' },
   'ace':           { lat: 19.1960068, lng: 72.9495878, precision: 'building', src: 'https://www.squareyards.com/thane-residential-property/ace-signature-it-park/237855/project/rera/p51700053213', note: 'Coordinates as filed with MahaRERA (P51700053213, plots A-61/62/63). The building is Ace Signature IT Park, G+19.', address: 'Ace Signature IT Park, A-61/62, Road No. 22, Wagle Industrial Estate, Thane West 400604' },
   'highland':      { lat: 19.217359,  lng: 72.980683,  precision: 'poi',      src: 'https://exa.ai/library/place/zd3blrjjz7v', note: 'Place page pin for Highland Corporate Center, Kapurbawdi junction.', address: 'Highland Corporate Centre, Kapurbawdi Junction, Ghodbunder Road, Thane West 400607' },
-  'lodha-ithink':  { lat: 19.2354459, lng: 72.9880942, precision: 'complex',  src: 'https://www.openstreetmap.org/way/948710696', note: 'OpenStreetMap maps the campus as "Lodha iThink", Kolshet (centre of the area).', address: 'Lodha iThink, Kolshet Road, Thane West' },
+  'lodha-ithink':  { lat: 19.211359,  lng: 72.971481,  precision: 'poi',      src: 'https://exa.ai/library/place/zj0wxtzczbs', note: 'Place page pin for Lodha iThink Techno Campus, Pokhran Road No. 2 (also listed at 19.2112, 72.9712 by tenants in the A Wing). The sheet files it under Kolshet.', address: 'Lodha iThink Techno Campus, Off Pokhran Road No. 2, Eastern Express Highway, Thane West 400601' },
   'dosti-pinnacle':{ lat: 19.1992599, lng: 72.9485854, precision: 'complex',  src: 'https://www.openstreetmap.org/way/242824145', note: 'OpenStreetMap maps the site as "Dosti Pinnacle", Wagle Industrial Estate (centre of the area).', address: 'Dosti Pinnacle, Road No. 22, Wagle Industrial Estate, Thane West' },
   'centurus':      { lat: 19.26165,   lng: 72.987449,  precision: 'poi',      src: 'https://exa.ai/library/place/r1bp1fk7zpf', note: 'The sheet writes "Centurus". The building in Hiranandani Business Park is Centaurus (House of Hiranandani, 21 storeys). Place page pin.', address: 'Centaurus, Hiranandani Business Park, Hiranandani Estate, Ghodbunder Road, Thane West 400607' }
 };
 const ids = Object.keys(geo);
-const zoneOf = { 'Dhokali Naka': 'dhokali', 'Wagle Estate': 'wagle', 'Pokharan II': 'pokharan', 'Kapurbawadi': 'kapurbawadi', 'Kolshet': 'kolshet', 'Hiranandani Estate': 'hiranandani' };
+const zoneOf = { 'Dhokali Naka': 'dhokali', 'Wagle Estate': 'wagle', 'Pokharan II': 'pokharan', 'Kapurbawadi': 'kapurbawadi', 'Kolshet': 'pokharan', 'Hiranandani Estate': 'hiranandani' };
 const zones = [
   { key: 'wagle', label: 'Wagle Estate', name: 'Wagle Industrial Estate', sub: 'MIDC estate turned IT park belt, Road Nos. 16 and 22' },
-  { key: 'pokharan', label: 'Pokharan Road 2', name: 'Pokharan Road No. 2', sub: 'Gandhi Nagar / Vasant Vihar stretch' },
+  { key: 'pokharan', label: 'Pokharan Road 2', name: 'Pokharan Road No. 2', sub: 'Gandhi Nagar, Vasant Vihar and the iThink campus off the Eastern Express Highway' },
   { key: 'kapurbawadi', label: 'Kapurbawadi', name: 'Kapurbawadi junction', sub: 'Ghodbunder Road meets the Eastern Express Highway' },
   { key: 'dhokali', label: 'Dhokali', name: 'Dhokali Naka', sub: 'Kolshet Road, off Ghodbunder Road' },
-  { key: 'kolshet', label: 'Kolshet', name: 'Kolshet Road', sub: 'Between Dhokali and Balkum' },
   { key: 'hiranandani', label: 'Hiranandani Estate', name: 'Hiranandani Estate', sub: 'Township off Ghodbunder Road' }
 ];
 // Thane railway station, the one station every row of the sheet measures to.
@@ -48,8 +47,8 @@ const options = source.options.map((r, i) => {
     facts: source.columns.map((k) => ({ k, v: String(r[k]).trim() || 'Not specified in source', src: sourceHref }))
   };
 });
-// The sheet's distances are shown as given. The build only notes, here, where a stated road distance is shorter
-// than the straight line from the pin (Lodha iThink: client-corrected to 4 km; the Kolshet pin is 5.9 km straight-line).
+// The sheet's distances are shown as given. The build only notes where a stated road distance is shorter than the
+// straight line from the pin, which would mean the pin is wrong.
 for (const o of options) {
   const stated = parseFloat(o.railAsListed), straight = km(o, thane);
   if (isFinite(stated) && straight > stated + 0.3) console.warn(`note: ${o.name} is ${straight.toFixed(1)} km straight-line from Thane station; the sheet says ${stated} km by road`);
