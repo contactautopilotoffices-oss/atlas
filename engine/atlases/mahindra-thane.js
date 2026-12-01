@@ -428,7 +428,7 @@ window.ATLAS = {
       "locality": "Kolshet",
       "micro": "kolshet",
       "carpetArea": 17429,
-      "railAsListed": "5.9km - Thane Railway Station",
+      "railAsListed": "4km - Thane Railway Station",
       "reason": "10th floor · 17429 sq ft carpet · Warm shell · Commercial",
       "facts": [
         {
@@ -468,7 +468,7 @@ window.ATLAS = {
         },
         {
           "k": "Commute - Railway Station",
-          "v": "5.9km - Thane Railway Station",
+          "v": "4km - Thane Railway Station",
           "src": "/mahindra-thane/source-options.json"
         },
         {

@@ -48,10 +48,11 @@ const options = source.options.map((r, i) => {
     facts: source.columns.map((k) => ({ k, v: String(r[k]).trim() || 'Not specified in source', src: sourceHref }))
   };
 });
-// Sanity: the sheet's road distance to Thane station can never be shorter than the straight line from the pin.
+// The sheet's distances are shown as given. The build only notes, here, where a stated road distance is shorter
+// than the straight line from the pin (Lodha iThink: client-corrected to 4 km; the Kolshet pin is 5.9 km straight-line).
 for (const o of options) {
   const stated = parseFloat(o.railAsListed), straight = km(o, thane);
-  if (isFinite(stated) && straight > stated + 0.3) console.warn(`check pin: ${o.name} is ${straight.toFixed(1)} km straight-line from Thane station but the sheet says ${stated} km by road`);
+  if (isFinite(stated) && straight > stated + 0.3) console.warn(`note: ${o.name} is ${straight.toFixed(1)} km straight-line from Thane station; the sheet says ${stated} km by road`);
 }
 
 const crypto = require('node:crypto');
