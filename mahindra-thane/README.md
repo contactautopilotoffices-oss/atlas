@@ -31,7 +31,8 @@ The sheet carries no addresses or coordinates. Each pin was resolved on
 
 Thane railway station: 19.18461, 72.97103 (OpenStreetMap way 37840710).
 
-Each pin was checked against the sheet's own road distance to Thane station:
-no pin sits further from the station in a straight line than the sheet says
-it is by road. Metro Line 4 stations are not drawn because their positions
+Each pin is checked against the sheet's own road distance to Thane station.
+On 1 December 2026 the client corrected Lodha iThink to 4 km (the sheet said
+5.9 km). The Kolshet pin is 5.9 km from the station in a straight line, so
+the card carries a "Check first" note until the building or station is confirmed. Metro Line 4 stations are not drawn because their positions
 are not yet sourced; the line is noted under "Getting to Thane".

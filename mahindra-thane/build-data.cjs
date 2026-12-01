@@ -49,9 +49,13 @@ const options = source.options.map((r, i) => {
   };
 });
 // Sanity: the sheet's road distance to Thane station can never be shorter than the straight line from the pin.
+// Where it is, the card says so ("Check first") instead of hiding either figure.
 for (const o of options) {
   const stated = parseFloat(o.railAsListed), straight = km(o, thane);
-  if (isFinite(stated) && straight > stated + 0.3) console.warn(`check pin: ${o.name} is ${straight.toFixed(1)} km straight-line from Thane station but the sheet says ${stated} km by road`);
+  if (isFinite(stated) && straight > stated + 0.3) {
+    console.warn(`check: ${o.name} is ${straight.toFixed(1)} km straight-line from Thane station but the sheet says ${stated} km by road`);
+    o.flag = { v: `The sheet says ${stated} km to Thane railway station, but this pin is ${straight.toFixed(1)} km from the station in a straight line, so the road distance cannot be ${stated} km. Confirm which building, or which station, the figure refers to.`, src: sourceHref };
+  }
 }
 
 const crypto = require('node:crypto');

@@ -428,7 +428,7 @@ window.ATLAS = {
       "locality": "Kolshet",
       "micro": "kolshet",
       "carpetArea": 17429,
-      "railAsListed": "5.9km - Thane Railway Station",
+      "railAsListed": "4km - Thane Railway Station",
       "reason": "10th floor · 17429 sq ft carpet · Warm shell · Commercial",
       "facts": [
         {
@@ -468,7 +468,7 @@ window.ATLAS = {
         },
         {
           "k": "Commute - Railway Station",
-          "v": "5.9km - Thane Railway Station",
+          "v": "4km - Thane Railway Station",
           "src": "/mahindra-thane/source-options.json"
         },
         {
@@ -476,7 +476,11 @@ window.ATLAS = {
           "v": "700M - Hardas Nagar | 1.2km - Siddhivinayak Tower",
           "src": "/mahindra-thane/source-options.json"
         }
-      ]
+      ],
+      "flag": {
+        "v": "The sheet says 4 km to Thane railway station, but this pin is 5.9 km from the station in a straight line, so the road distance cannot be 4 km. Confirm which building, or which station, the figure refers to.",
+        "src": "/mahindra-thane/source-options.json"
+      }
     },
     {
       "id": "dosti-pinnacle",
