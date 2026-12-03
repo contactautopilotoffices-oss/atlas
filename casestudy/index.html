@@ -162,6 +162,11 @@ svg .grid{stroke:var(--line);stroke-width:.5}
 .body > .cols.lg:has(+ .kpis + .foot){margin-top:auto!important}
 .body > .cols.lg + .kpis:has(+ .foot){margin:6mm 0 auto!important}
 .body > .cols.lg + .kpis + .foot{margin-top:0;padding-top:0}
+/* rows of points that share the page: each point opens on a hairline and
+   reads a size up, so the rows read as bands of the page, not text over a hole */
+.pts.lg .pt{border-top:1px solid var(--line);padding-top:3.5mm}
+.pts.lg .pt h3{margin-bottom:2mm;text-wrap:balance}
+.pts.lg .pt p{font-size:10.8pt;line-height:1.5}
 /* the catchment's sector cards: long name lists, so the body grows less */
 .pts.catch .pt p{font-size:8.8pt;line-height:1.45}
 .pts.catch .pt h3{font-size:12.5pt}

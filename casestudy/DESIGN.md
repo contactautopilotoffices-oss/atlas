@@ -80,6 +80,7 @@ what it fixes, and fixes the worst one to three first.
   2.4 pt larger before it adds height; levers and the decision read still
   keep some space at the foot of that box.
 - Point grids of two rows (key infrastructure, why it works, pipelines 2 to
-  5) leave a wide band between the rows.
+  5) now open each point on a hairline with the text a size up, so the rows
+  read as bands; short points still leave space under the first row.
 - Openers with no figures (07 in the Andheri workbook) now set the title low
   like a part title; with no photograph either, the band is still plain.
