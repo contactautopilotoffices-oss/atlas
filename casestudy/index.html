@@ -64,6 +64,8 @@ ul{margin:0;padding-left:4mm} li{margin-bottom:1.2mm}
 .means{background:var(--accbg);border-left:3px solid var(--acc);padding:3mm 4mm;border-radius:0 6px 6px 0;font-size:9.2pt}
 .means b{display:block;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:1.5mm}
 .means p:last-child{margin:0}
+/* no one-word last line in a reading box */
+.means p,.box p,.box li{text-wrap:pretty}
 .box{border:1px solid var(--line);border-radius:6px;padding:3mm 4mm;font-size:9pt}
 .box b.t{display:block;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:1.5mm}
 table{border-collapse:collapse;width:100%;font-size:8.8pt}
@@ -271,23 +273,33 @@ function fitTables(deck) {
 function alignSides(deck) {
   Array.prototype.forEach.call(deck.querySelectorAll(".page .cols"), function (cols) {
     var main = cols.firstElementChild, side = cols.lastElementChild;
-    if (!main || main === side || side.children.length < 2) return;
+    if (!main || main === side || !side.children.length) return;
     if (!(main.tagName === "TABLE" || main.querySelector(":scope > table"))) return;
     var last = side.lastElementChild, gap = main.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom;
     if (gap < 4) return;
     var page = cols.closest(".page");
-    /* two boxes: the first grows down to meet the second, so the column reads
-       as two panels with no hole between them */
-    if (side.children.length === 2) {
-      var first = side.firstElementChild, h0 = first.style.minHeight;
-      /* a short read set large fills its panel; only the rest is left as height */
-      var texts = [first].concat(Array.prototype.slice.call(first.querySelectorAll("p, li, .small"))).map(function (el) { return { el: el, pt: parseFloat(getComputedStyle(el).fontSize) * 0.75 }; });
+    /* a short read beside a tall table is set larger, up to 2.4 pt, while the
+       column still ends above the table's foot */
+    var setLarger = function (box) {
+      var texts = [box].concat(Array.prototype.slice.call(box.querySelectorAll("p, li, .small"))).map(function (el) { return { el: el, pt: parseFloat(getComputedStyle(el).fontSize) * 0.75 }; });
       var grow = function (d) { texts.forEach(function (t) { t.el.style.fontSize = d ? (t.pt + d) + "pt" : ""; }); };
       var fitsBeside = function () { return last.getBoundingClientRect().bottom <= main.getBoundingClientRect().bottom && page.scrollHeight <= page.clientHeight + 1; };
       for (var d = 0.4; d <= 2.4 + 1e-6; d += 0.4) {
         grow(d);
         if (!fitsBeside()) { grow(d - 0.4 < 0.2 ? 0 : d - 0.4); break; }
       }
+    };
+    /* one box: it reads larger, and is not stretched into an empty frame */
+    if (side.children.length === 1) {
+      if (last.matches(".means, .box")) setLarger(last);
+      return;
+    }
+    /* two boxes: the first grows down to meet the second, so the column reads
+       as two panels with no hole between them; its text is set larger first,
+       so only the rest is left as height */
+    if (side.children.length === 2) {
+      var first = side.firstElementChild, h0 = first.style.minHeight;
+      setLarger(first);
       gap = main.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom;
       if (gap < 4) return;
       first.style.minHeight = (first.getBoundingClientRect().height + gap) + "px";

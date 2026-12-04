@@ -78,7 +78,9 @@ what it fixes, and fixes the worst one to three first.
 - Side columns of a table page: two boxes read as two panels (the first
   grows to meet the second), and a short first box now sets its text up to
   2.4 pt larger before it adds height; levers and the decision read still
-  keep some space at the foot of that box.
+  keep some space at the foot of that box. A single side box (recent deals,
+  managed offices next door) is now set larger too, but is not stretched, so
+  the column under it stays open beside a long table.
 - Point grids of two rows (key infrastructure, why it works, pipelines 2 to
   5) now open each point on a hairline with the text a size up, so the rows
   read as bands; short points still leave space under the first row.
