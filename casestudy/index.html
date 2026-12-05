@@ -299,6 +299,17 @@ function alignSides(deck) {
        so only the rest is left as height */
     if (side.children.length === 2) {
       var first = side.firstElementChild, h0 = first.style.minHeight;
+      /* a bare figure over its box: the two stay together as one group, the
+         box reads larger, and the column is not split by a hole between them */
+      if (!first.matches(".means, .box")) {
+        if (last.matches(".means, .box")) {
+          last.style.marginTop = "5mm";
+          if (page.scrollHeight > page.clientHeight + 1) { last.style.marginTop = ""; return; }
+          gap = main.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom;
+          if (gap >= 4) setLarger(last);
+        }
+        return;
+      }
       setLarger(first);
       gap = main.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom;
       if (gap < 4) return;

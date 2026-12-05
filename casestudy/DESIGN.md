@@ -80,7 +80,9 @@ what it fixes, and fixes the worst one to three first.
   2.4 pt larger before it adds height; levers and the decision read still
   keep some space at the foot of that box. A single side box (recent deals,
   managed offices next door) is now set larger too, but is not stretched, so
-  the column under it stays open beside a long table.
+  the column under it stays open beside a long table. A bare figure over its
+  box (operators opening) keeps the two together at the top instead of
+  stretching the figure; the column under them stays open too.
 - Point grids of two rows (key infrastructure, why it works, pipelines 2 to
   5) now open each point on a hairline with the text a size up, so the rows
   read as bands; short points still leave space under the first row.
