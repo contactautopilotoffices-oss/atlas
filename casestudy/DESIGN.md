@@ -86,5 +86,7 @@ what it fixes, and fixes the worst one to three first.
 - Point grids of two rows (key infrastructure, why it works, pipelines 2 to
   5) now open each point on a hairline with the text a size up, so the rows
   read as bands; short points still leave space under the first row.
-- Openers with no figures (07 in the Andheri workbook) now set the title low
-  like a part title; with no photograph either, the band is still plain.
+- Openers with no figures (07 in the Andheri workbook) set the title low
+  like a part title; with no photograph, the band now carries a faint plan
+  grid and the section number large in outline. A real photograph would
+  still read better.

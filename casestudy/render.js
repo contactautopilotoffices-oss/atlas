@@ -292,7 +292,9 @@
     var n = String(this.secNo).padStart(2, "0");
     this.toc.push({ n: n, title: title, sub: sub, page: this.pages.length + 1 });
     /* an opener with no figures sets its title low on the page, like a book's part title */
-    var body = img(this.b, slot) + '<div class="over' + (kpis.length ? "" : " bare") + '"><div class="secnum">' + n + '</div><h1 style="margin-top:4mm">' + esc(title) + '</h1><p class="mut" style="font-size:11pt;max-width:170mm;margin-top:3mm">' + esc(sub) + '</p><div class="kpis">' + kpis.join("") + "</div></div>";
+    /* a band with no picture carries the section number large, as its picture */
+    var band = img(this.b, slot).replace(' none"', ' none" data-n="' + n + '"');
+    var body = band + '<div class="over' + (kpis.length ? "" : " bare") + '"><div class="secnum">' + n + '</div><h1 style="margin-top:4mm">' + esc(title) + '</h1><p class="mut" style="font-size:11pt;max-width:170mm;margin-top:3mm">' + esc(sub) + '</p><div class="kpis">' + kpis.join("") + "</div></div>";
     this.add({ cls: "dark", body: body, noHdr: true, sec: n });
     return n + " · " + title.toUpperCase();
   };
