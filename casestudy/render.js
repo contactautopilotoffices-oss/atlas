@@ -105,9 +105,19 @@
       lo = Math.max(0, Math.floor((lowest - spread * 0.15) / step) * step);
       if (!opts.max) hi = top + spread * 0.12;
     }
+    /* floating ranges carry no baseline, so they get a scale: room on the left for its labels */
+    if (ranged) pl = 30;
     var n = pts.length, bw = (w - pl - pr) / n, barW = Math.min(bw * 0.62, 44), pt = ranged ? 30 : pt;
     var Y = function (v) { return pt + (h - pt - pb) * (1 - (v - lo) / (hi - lo)); };
     var out = "";
+    if (ranged) {
+      /* faint lines at round values (1, 2 or 5 times a power of ten), four to six of them */
+      var raw = (hi - lo) / 6, mag = Math.pow(10, Math.floor(Math.log10(raw))), tick = 10 * mag;
+      [1, 2, 5].some(function (m) { if (m * mag >= raw) { tick = m * mag; return true; } return false; });
+      for (var k = Math.ceil(lo / tick), tv = Number((k * tick).toPrecision(12)); tv <= hi + 1e-9; k++, tv = Number((k * tick).toPrecision(12))) {
+        out += '<line class="grid" x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(tv) + '" y2="' + Y(tv) + '"/><text class="ax" x="' + (pl - 4) + '" y="' + (Y(tv) + 2.5) + '" text-anchor="end">' + esc((opts.fmt || String)(tv)) + "</text>";
+      }
+    }
     pts.forEach(function (p, i) {
       var x = pl + bw * i + (bw - barW) / 2, col = p.flag === "ours" ? COLORS[2] : p.flag === "highlight" ? COLORS[3] : (opts.color || COLORS[0]);
       var dash = p.flag === "projection" ? ' stroke="' + col + '" stroke-dasharray="4 3" fill="' + col + '" fill-opacity=".25"' : ' fill="' + col + '"';

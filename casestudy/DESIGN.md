@@ -41,6 +41,8 @@ is public.
 - One accent colour for "ours", greys and muted blues for the market.
 - A projection is visibly different (dashed or lighter), and the legend or
   label says so.
+- Floating ranges (bars that do not start at zero) carry a faint scale at
+  round values, since they have no baseline to compare against.
 
 ## Tables
 
