@@ -22,8 +22,9 @@
    "poster": "checkpoint/privilon-confirmed-plot.jpg",
    "branding": "autopilot-flipkart",
    "cad": {
+    "privilon": "/engine/cad.html?property=privilon",
     "corporate-avenue": "/engine/cad.html?property=corporate-avenue",
-    "privilon": "/engine/cad.html?property=privilon"
+    "723-avenue": "/engine/cad.html?property=723-avenue"
    },
    "mapHref": "/flipkart-andheri-east",
    "contexts": {
@@ -348,6 +349,14 @@
      "v": "By metro: from Marol Naka, Line 1 runs to Andheri (Western and Harbour lines) in 4 stops, 3.6 km of track. Andheri is the metro and railway interchange.",
      "src": "https://en.wikipedia.org/wiki/Line_1_(Mumbai_Metro)",
      "conf": "medium"
+    }
+   ],
+   "gallery": [
+    {
+     "type": "video",
+     "src": "https://wjitngujojkbxzsryjnk.supabase.co/storage/v1/object/public/atlas-cms/flipkart-andheri-east/visits/b34bb773c2b8/privilon-walkthrough.mp4",
+     "poster": "https://wjitngujojkbxzsryjnk.supabase.co/storage/v1/object/public/atlas-cms/flipkart-andheri-east/visits/4d671f976cba/privilon-poster.jpg",
+     "caption": "Privilon · Left wing, right wing and balcony view"
     }
    ]
   },
@@ -674,6 +683,14 @@
      "v": "By metro: from Western Express Highway, Line 1 runs to Andheri (Western and Harbour lines) in 1 stop, 1.0 km of track. Andheri is the metro and railway interchange.",
      "src": "https://en.wikipedia.org/wiki/Line_1_(Mumbai_Metro)",
      "conf": "medium"
+    }
+   ],
+   "gallery": [
+    {
+     "type": "video",
+     "src": "https://wjitngujojkbxzsryjnk.supabase.co/storage/v1/object/public/atlas-cms/flipkart-andheri-east/visits/48025384448b/corporate-avenue-walkthrough.mp4",
+     "poster": "https://wjitngujojkbxzsryjnk.supabase.co/storage/v1/object/public/atlas-cms/flipkart-andheri-east/visits/a62baa551ff9/corporate-avenue-poster.jpg",
+     "caption": "Corporate Avenue · Furnished workspace walkthroughs"
     }
    ]
   },
@@ -1013,6 +1030,22 @@
      "v": "By metro: from Marol Naka, Line 1 runs to Andheri (Western and Harbour lines) in 4 stops, 3.6 km of track. Andheri is the metro and railway interchange.",
      "src": "https://en.wikipedia.org/wiki/Line_1_(Mumbai_Metro)",
      "conf": "medium"
+    }
+   ],
+   "gallery": [
+    {
+     "type": "video",
+     "src": "https://wjitngujojkbxzsryjnk.supabase.co/storage/v1/object/public/atlas-cms/flipkart-andheri-east/visits/965eec5b4e99/723-avenue-walkthrough.mp4",
+     "poster": "https://wjitngujojkbxzsryjnk.supabase.co/storage/v1/object/public/atlas-cms/flipkart-andheri-east/visits/8988519a0519/723-avenue-poster.jpg",
+     "caption": "723 Avenue · Lobby, 13th-floor wings and outdoor views"
+    },
+    {
+     "src": "https://wjitngujojkbxzsryjnk.supabase.co/storage/v1/object/public/atlas-cms/flipkart-andheri-east/visits/5d5c0d96c20d/723-avenue-frontal-elevation.jpg",
+     "caption": "723 Avenue · Frontal elevation"
+    },
+    {
+     "src": "https://wjitngujojkbxzsryjnk.supabase.co/storage/v1/object/public/atlas-cms/flipkart-andheri-east/visits/a01df91407a3/723-avenue-top-view.jpg",
+     "caption": "723 Avenue · Top view"
     }
    ]
   },
