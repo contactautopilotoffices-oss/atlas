@@ -460,6 +460,40 @@ async function start(A, W, intro=null) {
     Object.assign(link.style,{marginTop:'12px',padding:'11px 16px',borderRadius:'999px',background:'var(--acc)',color:'var(--acc-ink)',fontWeight:'650',alignSelf:'flex-start'});
     $('#hud').insertBefore(link,$('#conn'));
   }
+  /* recorded property walkthroughs: a panel button opens the video (and any visit photos) in an overlay */
+  function hasWalk(o){ return !!o && (o.gallery||[]).some(x=>x && x.src && x.type==='video'); }
+  let openWalkthrough=null;
+  (function setupWalkthrough(){
+    const wt=$('#walkthrough'); if(!wt) return;
+    const stage=wt.querySelector('.wt-stage'), title=wt.querySelector('.wt-title');
+    let lastFocus=null;
+    function close(){
+      if(wt.hidden) return;
+      stage.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});
+      stage.innerHTML=''; wt.hidden=true; document.body.classList.remove('wt-open');
+      try{ lastFocus&&lastFocus.focus(); }catch(e){}
+    }
+    openWalkthrough=function(o){
+      const media=((o&&o.gallery)||[]).filter(x=>x&&x.src);
+      if(!media.length) return;
+      const vids=media.filter(x=>x.type==='video'), shots=media.filter(x=>x.type!=='video');
+      stage.innerHTML=
+        vids.map(v=>`<figure><video controls autoplay playsinline preload="metadata"${v.poster?` poster="${esc(v.poster)}"`:''}><source src="${esc(v.src)}" type="video/mp4">Your browser cannot play this video. <a href="${esc(v.src)}" target="_blank" rel="noopener">Open the walkthrough</a>.</video>${v.caption?`<figcaption class="wt-cap">${esc(v.caption)}</figcaption>`:''}</figure>`).join('')+
+        (shots.length?`<div class="wt-shots">${shots.map(s=>`<figure><img src="${esc(s.src)}" alt="${esc(s.caption||'')}" loading="lazy">${s.caption?`<figcaption>${esc(s.caption)}</figcaption>`:''}</figure>`).join('')}</div>`:'');
+      if(title) title.textContent=(o&&o.name)||'';
+      wt.setAttribute('aria-label',((o&&o.name)||'Property')+' walkthrough');
+      lastFocus=document.activeElement;
+      wt.hidden=false; document.body.classList.add('wt-open');
+      const v0=stage.querySelector('video'); if(v0){ v0.muted=false; const p=v0.play&&v0.play(); if(p&&p.catch)p.catch(()=>{}); }
+      (wt.querySelector('.wt-close')||wt).focus();
+    };
+    wt.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) close(); });
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&!wt.hidden){ e.stopImmediatePropagation(); close(); } },true);
+    const b=document.createElement('button'); b.id='walkthrough-link'; b.type='button'; b.hidden=true;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>Watch the walkthrough';
+    $('#hud').insertBefore(b,$('#cad-link')||$('#conn'));
+    b.addEventListener('click',()=>{ const o=OPTS.find(x=>x.id===SEL); if(o&&openWalkthrough) openWalkthrough(o); });
+  })();
   if(AUI(W))easyTabs($("#modes"));
   if(W.branding==="autopilot-flipkart" || W.lighting){
     if(W.branding==="autopilot-flipkart")worldLayouts=createWorldLayouts();
@@ -822,7 +856,8 @@ async function start(A, W, intro=null) {
   }
   function renderHUD(o) {
     worldLayouts?.select(o.id);
-    const cad=$('#cad-link');if(cad){cad.hidden=!W.cad[o.id];if(W.cad[o.id])cad.href=W.cad[o.id];}
+    const cad=$('#cad-link');if(cad){cad.hidden=!(W.cad&&W.cad[o.id]);if(W.cad&&W.cad[o.id])cad.href=W.cad[o.id];}
+    const wbtn=$('#walkthrough-link');if(wbtn)wbtn.hidden=!hasWalk(o);
     const pr = (o.reason || "").startsWith("PRIORITY") ? o.reason.split(" · ")[0] : "";
     $("#h-eyebrow").textContent = `${String(o.n).padStart(2, "0")} · ${factOf(o, "Micro-market")}`;
     $("#h-prio").hidden = !pr; $("#h-prio").textContent = pr;

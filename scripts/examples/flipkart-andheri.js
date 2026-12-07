@@ -238,6 +238,12 @@ const options = orderedInventory.map((o, i) => {
   };
 });
 
+/* The recorded property walkthroughs and visit photos (examples/flipkart-andheri-east.media.json).
+   They are shared with the 2D atlas; the shortlisted buildings carry them on their panel in the 3D
+   explorer too, so the videos the client recorded play from the digital twin as well as the map. */
+const visitMedia = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "examples", "flipkart-andheri-east.media.json"), "utf8"));
+for (const o of options) if (visitMedia[o.id]) o.gallery = visitMedia[o.id];
+
 /* ---- transit: the lines these options are measured against -------------- */
 const WIKI = (n) => `https://en.wikipedia.org/wiki/${n}`;
 const transit = {
@@ -296,7 +302,7 @@ const bundle = {
        by scripts/world/ (see scripts/world/README.md). */
     world: { href: "/flipkart-andheri/world", data: "/media/flipkart-andheri/world/", sky: "sky.hdr", poster: sceneStills.privilon,
       branding: 'autopilot-flipkart',
-      cad: { 'corporate-avenue': '/engine/cad.html?property=corporate-avenue', privilon: '/engine/cad.html?property=privilon' },
+      cad: Object.fromEntries(SHORTLIST.map(id => [id, '/engine/cad.html?property=' + id])),   /* the three shortlisted CAD floor plans (manifest: privilon, corporate-avenue, 723-avenue) */
       mapHref: '/flipkart-andheri-east',
       contexts: { base: '/media/flipkart-andheri/concept/', radius_m: 600, reviewOnly: true },
       models: Object.fromEntries(Object.keys(sceneStills).map(id => [id, {
@@ -427,7 +433,6 @@ flat.copy.connect.note = "Walking distance from each building to its two metro s
 /* Client shortlist: only this 2D Andheri East atlas changes. Keep the
    source inventory intact for the separate /flipkart-andheri study. */
 
-const visitMedia = JSON.parse(fs.readFileSync(path.join(root, "examples", "flipkart-andheri-east.media.json"), "utf8"));
 flat.options = SHORTLIST.map((id, i) => {
   const option = flat.options.find(o => o.id === id);
   return { ...option, n: i + 1, gallery: visitMedia[id] || [] };
