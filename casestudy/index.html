@@ -172,6 +172,11 @@ svg .grid{stroke:var(--line);stroke-width:.5}
 .pts.lg .pt{border-top:1px solid var(--line);padding-top:3.5mm}
 .pts.lg .pt h3{margin-bottom:2mm;text-wrap:balance}
 .pts.lg .pt p{font-size:10.8pt;line-height:1.5}
+/* a row of counted bars with names under each: the bars stand on one shared
+   baseline and the names hang below it, so the bar heights compare honestly */
+.bandcols{display:grid;gap:0 8mm;flex:0 0 auto!important;grid-template-rows:auto auto}
+.bandcols > div{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+.bandcols > div > :first-child{align-self:end}
 /* the catchment's sector cards: long name lists, so the body grows less */
 .pts.catch .pt p{font-size:8.8pt;line-height:1.45}
 .pts.catch .pt h3{font-size:12.5pt}

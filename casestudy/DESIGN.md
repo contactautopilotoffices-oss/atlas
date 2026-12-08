@@ -43,6 +43,9 @@ is public.
   label says so.
 - Floating ranges (bars that do not start at zero) carry a faint scale at
   round values, since they have no baseline to compare against.
+- Bars that are compared stand on one shared baseline, and their heights
+  are proportional to the value (no fixed offset); labels or name lists
+  hang below the baseline, never push a bar up.
 
 ## Tables
 
