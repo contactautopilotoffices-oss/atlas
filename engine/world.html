@@ -69,6 +69,27 @@ a{color:inherit;text-decoration:none}
 #photo{margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid var(--line);max-width:420px}
 #photo img{display:block;width:100%}
 #photo span{display:block;padding:6px 10px;font:500 10.5px/1.3 var(--mono);color:var(--dim);background:rgba(0,0,0,.4)}
+/* recorded property walkthrough: a secondary pill on the panel, and the video overlay it opens */
+#walkthrough-link{margin-top:14px;align-self:flex-start;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font:600 13px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#walkthrough-link:hover{border-color:var(--ink)}
+#walkthrough-link svg{width:15px;height:15px}
+.wt{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px}
+.wt-backdrop{position:absolute;inset:0;background:rgba(4,5,6,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wt-box{position:relative;z-index:1;width:min(1040px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;background:#0c0e10;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.wt-head{display:flex;align-items:center;gap:12px;padding:14px 16px 12px;border-bottom:1px solid var(--line2)}
+.wt-head .mono{color:var(--acc)}
+.wt-head b{font:700 20px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.wt-close{margin-left:auto;width:38px;height:38px;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);font-size:15px;display:flex;align-items:center;justify-content:center}
+.wt-close:hover{background:rgba(255,255,255,.14)}
+.wt-stage{overflow:auto}
+.wt-stage video{display:block;width:100%;max-height:68vh;background:#000}
+.wt-stage figure{margin:0}
+.wt-cap{padding:11px 18px;color:var(--mut);font:500 12.5px/1.45 var(--font)}
+.wt-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;background:var(--line2)}
+.wt-shots figure{position:relative;background:#000}
+.wt-shots img{display:block;width:100%}
+.wt-shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;font:500 10.5px/1.3 var(--mono);letter-spacing:.06em;color:var(--ink);background:linear-gradient(0deg,rgba(0,0,0,.76),rgba(0,0,0,0))}
+@media(max-width:700px){.wt{padding:0}.wt-box{max-height:100vh;height:100%;border-radius:0;border:0}.wt-stage video{max-height:56vh}}
 
 /* the seven: a filmstrip */
 #strip{position:fixed;left:28px;right:28px;bottom:22px;z-index:5;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -209,6 +230,14 @@ body.walk #walk-back{display:block}
 <div id="gate" hidden><form class="box" id="g-form" autocomplete="on"><div class="mono" style="color:var(--acc)">Autopilot · Explorer</div><h1>Sign in</h1><p>Use the access ID and password you were given.</p>
   <input id="g-id" placeholder="Access ID" autocomplete="username" required><input id="g-pw" type="password" placeholder="Password" autocomplete="current-password" required>
   <button class="go" type="submit">Enter</button><div id="g-err"></div></form></div>
+
+<div id="walkthrough" class="wt" hidden role="dialog" aria-modal="true" aria-label="Property walkthrough">
+  <div class="wt-backdrop" data-close></div>
+  <div class="wt-box">
+    <div class="wt-head"><span class="mono">Recorded walkthrough</span><b class="wt-title"></b><button class="wt-close" type="button" data-close aria-label="Close walkthrough">✕</button></div>
+    <div class="wt-stage"></div>
+  </div>
+</div>
 
 <script src="/config.js"></script>
 <script type="importmap">{"imports":{"three":"/engine/vendor/three/three.module.min.js","three/addons/":"/engine/vendor/three/jsm/"}}</script>

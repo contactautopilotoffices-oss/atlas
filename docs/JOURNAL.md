@@ -1,5 +1,15 @@
 # Atlas — Development Journal
 
+## 2026-12-07 — Atlas: the new Privilon and Fleet House are live in the Andheri explorer
+
+**The Privilon scene on the live site now shows the founder's friend's Privilon model and his Fleet House beside it.**
+
+- **Why:** the founder wants the live explorer to show the better building models.
+- **Structural decisions:** the two models replace the old blocks when the Privilon scene loads, instead of rebuilding the whole district. Only this change was added to the live site; the rest of the parallel design-engine work stays on its own branch.
+- **What works now:** opening Privilon in the explorer shows the new tower, fitted to 15 floors and the developer's floor plate, with the new Fleet House at Marol Naka. Adding `?hero=old&neighbours=old` to the address shows the earlier ones.
+- **Left undone:** the films still use their own renders; the new design gallery is not on the live site.
+- **Open questions for the founder:** please open Privilon on the live site once and confirm it looks right; it was not checked behind the client sign-in.
+
 ## 2026-11-24 — Atlas: JindalX rebuilt from imagery, with real greenery, walls and the atlas data inside the 3D
 
 **The four JindalX buildings now stand where imagery shows them, with the facades imagery shows, and the explorer presents everything the 2D atlas knows.**

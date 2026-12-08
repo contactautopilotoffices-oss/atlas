@@ -460,6 +460,40 @@ async function start(A, W, intro=null) {
     Object.assign(link.style,{marginTop:'12px',padding:'11px 16px',borderRadius:'999px',background:'var(--acc)',color:'var(--acc-ink)',fontWeight:'650',alignSelf:'flex-start'});
     $('#hud').insertBefore(link,$('#conn'));
   }
+  /* recorded property walkthroughs: a panel button opens the video (and any visit photos) in an overlay */
+  function hasWalk(o){ return !!o && (o.gallery||[]).some(x=>x && x.src && x.type==='video'); }
+  let openWalkthrough=null;
+  (function setupWalkthrough(){
+    const wt=$('#walkthrough'); if(!wt) return;
+    const stage=wt.querySelector('.wt-stage'), title=wt.querySelector('.wt-title');
+    let lastFocus=null;
+    function close(){
+      if(wt.hidden) return;
+      stage.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});
+      stage.innerHTML=''; wt.hidden=true; document.body.classList.remove('wt-open');
+      try{ lastFocus&&lastFocus.focus(); }catch(e){}
+    }
+    openWalkthrough=function(o){
+      const media=((o&&o.gallery)||[]).filter(x=>x&&x.src);
+      if(!media.length) return;
+      const vids=media.filter(x=>x.type==='video'), shots=media.filter(x=>x.type!=='video');
+      stage.innerHTML=
+        vids.map(v=>`<figure><video controls autoplay playsinline preload="metadata"${v.poster?` poster="${esc(v.poster)}"`:''}><source src="${esc(v.src)}" type="video/mp4">Your browser cannot play this video. <a href="${esc(v.src)}" target="_blank" rel="noopener">Open the walkthrough</a>.</video>${v.caption?`<figcaption class="wt-cap">${esc(v.caption)}</figcaption>`:''}</figure>`).join('')+
+        (shots.length?`<div class="wt-shots">${shots.map(s=>`<figure><img src="${esc(s.src)}" alt="${esc(s.caption||'')}" loading="lazy">${s.caption?`<figcaption>${esc(s.caption)}</figcaption>`:''}</figure>`).join('')}</div>`:'');
+      if(title) title.textContent=(o&&o.name)||'';
+      wt.setAttribute('aria-label',((o&&o.name)||'Property')+' walkthrough');
+      lastFocus=document.activeElement;
+      wt.hidden=false; document.body.classList.add('wt-open');
+      const v0=stage.querySelector('video'); if(v0){ v0.muted=false; const p=v0.play&&v0.play(); if(p&&p.catch)p.catch(()=>{}); }
+      (wt.querySelector('.wt-close')||wt).focus();
+    };
+    wt.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) close(); });
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&!wt.hidden){ e.stopImmediatePropagation(); close(); } },true);
+    const b=document.createElement('button'); b.id='walkthrough-link'; b.type='button'; b.hidden=true;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>Watch the walkthrough';
+    $('#hud').insertBefore(b,$('#cad-link')||$('#conn'));
+    b.addEventListener('click',()=>{ const o=OPTS.find(x=>x.id===SEL); if(o&&openWalkthrough) openWalkthrough(o); });
+  })();
   if(AUI(W))easyTabs($("#modes"));
   if(W.branding==="autopilot-flipkart" || W.lighting){
     if(W.branding==="autopilot-flipkart")worldLayouts=createWorldLayouts();
@@ -611,6 +645,52 @@ async function start(A, W, intro=null) {
         if(!hero||!GLASSY.has(m.name))return m;const glass=new THREE.MeshPhysicalMaterial();THREE.MeshStandardMaterial.prototype.copy.call(glass,m);glass.defines={STANDARD:'',PHYSICAL:''};glass.name=m.name;glass.clearcoat=.55;glass.clearcoatRoughness=.07;glass.ior=1.52;glass.envMapIntensity=1.25;if(glass.normalScale)glass.normalScale.set(.25,.25);glass.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace("#include <metalnessmap_fragment>","#include <metalnessmap_fragment>\n metalnessFactor = 0.12 + 0.38 * (1.0-smoothstep(0.22,0.5,roughnessFactor));");};glass.userData.heroGlass=true;ownedMaterials.add(glass);return glass;};
         o.material=Array.isArray(o.material)?o.material.map(finish):finish(o.material);const materials=Array.isArray(o.material)?o.material:[o.material];if(hero&&materials.every(m=>m.userData.heroGlass||m.transmission>0))o.castShadow=false;
       });
+    }
+    /* a hero modelled outside the pipeline replaces the diorama's own (Privilon: SM_PrivilonMumbai, Nov 2026, fitted to G+15 and the CAD plate by andheri-project/privilon-sm/fit_privilon_sm.py).
+       It stands on the old hero's centre and heading; ?hero=old shows the pipeline model,
+       ?hero-flip=1 turns it end for end. */
+    const HERO_SWAP = { privilon: { glb: W.data + "d-preview/privilon-sm.glb", turn: Math.PI / 2 } };
+    const swap = HERO_SWAP[id], oldHero = root.getObjectByName("opt_" + id);
+    if (swap && oldHero && Q.get("hero") !== "old") {
+      const sg = await new Promise((ok, bad) => loader.load(swap.glb + "?v=" + revision, ok, undefined, bad));
+      if (request !== selectionRequest) { disposeImported(importedResources(sg.scene)); return null; }
+      const hero = new THREE.Group(); hero.name = "opt_" + id + "_sm"; hero.add(sg.scene);
+      hero.position.copy(oldHero.position);
+      hero.quaternion.copy(oldHero.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), swap.turn + (Q.get("hero-flip") ? Math.PI : 0)));
+      sg.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true;
+        for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { m.envMapIntensity = 1; ownedMaterials.add(m); } });
+      oldHero.parent.remove(oldHero); root.add(hero);
+    }
+    /* neighbours modelled outside the pipeline (Fleet House beside Privilon, Nov 2026). Each stands at `at`
+       (diorama metres, x east, y north) turned `deg` about the vertical; the merged context geometry, roof props
+       and trees inside `clear` are cut out first. ?neighbours=old keeps the pipeline's own. */
+    const NEIGHBOURS = { privilon: [{ name: "Fleet House", glb: W.data + "d-preview/fleet-house.glb", at: [-76.331, 22.676], deg: -22.508,
+      // boulevard face on the mapped footprint's road edge, west end at its south-west corner; clears the mapped outline and the small block east of it
+      clear: [[[-79.9, 40.6], [-85.8, 26.6], [-38.5, 7.0], [-22.0, 46.3], [-65.3, 64.2], [-71.2, 50.2], [-85.3, 56.1], [-90.1, 44.8]],
+              [[-87.7, 24.6], [-24.9, -1.5], [-12.8, 27.7], [-75.6, 53.8]]] }] };
+    if (NEIGHBOURS[id] && Q.get("neighbours") !== "old") {
+      const inPoly = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+      const polys = NEIGHBOURS[id].flatMap(n => n.clear), cleared = (x, y) => polys.some(P => inPoly(P, x, y));
+      root.updateMatrixWorld(true); const v = new THREE.Vector3();
+      root.traverse(o => {
+        if (!o.isMesh || !/(^|\|)(context|rooftops)_/.test(o.name + "|" + (o.parent?.name || ""))) return;
+        const g = o.geometry, pos = g.attributes.position, idx = g.index ? g.index.array : Array.from({ length: pos.count }, (_, i) => i), keep = [];
+        for (let t = 0; t < idx.length; t += 3) { let cx = 0, cz = 0;
+          for (let k = 0; k < 3; k++) { v.fromBufferAttribute(pos, idx[t + k]).applyMatrix4(o.matrixWorld); cx += v.x; cz += v.z; }
+          if (!cleared(cx / 3, -cz / 3)) keep.push(idx[t], idx[t + 1], idx[t + 2]); }
+        if (keep.length < idx.length) { g.setIndex(keep); g.computeBoundingSphere(); }
+      });
+      if (D.trees) D.trees = D.trees.filter(([x, y]) => !cleared(x, y));
+      for (const n of NEIGHBOURS[id]) {
+        const ng = await new Promise((ok, bad) => loader.load(n.glb + "?v=" + revision, ok, undefined, bad));
+        if (request !== selectionRequest) { disposeImported(importedResources(ng.scene)); return null; }
+        const g = new THREE.Group(); g.name = "nb_" + n.name.toLowerCase().replace(/\W+/g, "_"); g.add(ng.scene);
+        g.position.set(n.at[0], 0, -n.at[1]); g.rotation.y = n.deg * Math.PI / 180;
+        ng.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true;
+          for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { m.envMapIntensity = 1; ownedMaterials.add(m); } });
+        root.add(g);
+      }
     }
     if(request!==selectionRequest)return null;
     for (const p of Object.values(protos)) p.visible = false;
@@ -776,7 +856,8 @@ async function start(A, W, intro=null) {
   }
   function renderHUD(o) {
     worldLayouts?.select(o.id);
-    const cad=$('#cad-link');if(cad){cad.hidden=!W.cad[o.id];if(W.cad[o.id])cad.href=W.cad[o.id];}
+    const cad=$('#cad-link');if(cad){cad.hidden=!(W.cad&&W.cad[o.id]);if(W.cad&&W.cad[o.id])cad.href=W.cad[o.id];}
+    const wbtn=$('#walkthrough-link');if(wbtn)wbtn.hidden=!hasWalk(o);
     const pr = (o.reason || "").startsWith("PRIORITY") ? o.reason.split(" · ")[0] : "";
     $("#h-eyebrow").textContent = `${String(o.n).padStart(2, "0")} · ${factOf(o, "Micro-market")}`;
     $("#h-prio").hidden = !pr; $("#h-prio").textContent = pr;
