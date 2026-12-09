@@ -167,6 +167,11 @@ svg .grid{stroke:var(--line);stroke-width:.5}
 .body > .cols.lg:has(+ .kpis + .foot){margin-top:auto!important}
 .body > .cols.lg + .kpis:has(+ .foot){margin:6mm 0 auto!important}
 .body > .cols.lg + .kpis + .foot{margin-top:0;padding-top:0}
+/* the group reads as one band, framed by the same hairlines as a lone row of points */
+.body > .cols.lg:has(+ .kpis + .foot){border-top:1px solid var(--line);padding-top:6mm}
+.body > .cols.lg + .kpis:has(+ .foot){border-bottom:1px solid var(--line);padding-bottom:6mm}
+/* a point's text reads as a sentence even when the workbook starts it in lower case */
+.pt > p:first-of-type::first-letter{text-transform:uppercase}
 /* rows of points that share the page: each point opens on a hairline and
    reads a size up, so the rows read as bands of the page, not text over a hole */
 .pts.lg .pt{border-top:1px solid var(--line);padding-top:3.5mm}
