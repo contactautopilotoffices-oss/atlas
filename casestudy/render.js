@@ -155,7 +155,11 @@
   /* Stacked horizontal bars: one row per option, segments in order. */
   function stacked(rows, segs, opts) {
     opts = opts || {};
-    var w = opts.w || 420, rowH = 56, barH = 32, pl = 70, pr = 70, h = rows.length * rowH + 22;
+    /* the right margin holds the longest total label, so it never runs past the chart;
+       one or two rows get thicker bars, since the page has the room */
+    var few = rows.length <= 2, rowH = few ? 76 : 56, barH = few ? 42 : 32;
+    var longest = Math.max.apply(null, rows.map(function (r) { return String(r.note || (opts.fmt || String)(r.total)).length; }));
+    var w = opts.w || 420, pl = 70, pr = Math.max(70, Math.ceil(longest * 6.6) + 12), h = rows.length * rowH + 22;
     var hi = Math.max.apply(null, rows.map(function (r) { return r.total; })) * 1.02;
     var X = function (v) { return pl + (w - pl - pr) * (v / hi); };
     var out = "";
@@ -167,6 +171,8 @@
         var v = r.values[k], bw = X(v) - pl;
         out += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + barH + '" fill="' + s.color + '"/>';
         if (bw > 26) out += '<text class="val" x="' + (x + bw / 2) + '" y="' + (y + barH / 2 + 3.5) + '" text-anchor="middle" fill="#fff">' + esc((opts.fmt || String)(v)) + "</text>";
+        /* a segment too narrow for its value prints it just under the bar, never drops it */
+        else if (v > 0) out += '<text class="ax" x="' + (x + bw / 2) + '" y="' + (y + barH + 10) + '" text-anchor="middle" fill="' + s.color + '">' + esc((opts.fmt || String)(v)) + "</text>";
         x += bw;
       });
       out += '<text class="val" x="' + (x + 5) + '" y="' + (y + barH / 2 + 3.5) + '">' + esc(r.note || (opts.fmt || String)(r.total)) + "</text>";

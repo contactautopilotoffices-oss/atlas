@@ -49,6 +49,9 @@ is public.
 - Bars that are compared stand on one shared baseline, and their heights
   are proportional to the value (no fixed offset); labels or name lists
   hang below the baseline, never push a bar up.
+- A label at the end of a bar stays inside the chart: the chart keeps room
+  for its longest label. A segment too narrow for its value prints it just
+  under the bar; a value is never dropped.
 
 ## Tables
 
