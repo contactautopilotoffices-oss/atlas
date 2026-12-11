@@ -887,19 +887,26 @@ caseRoutes.register(R, { needUser, needLink, fail, clip, audit, SLUG, RESERVED, 
 /* Is everything an atlas or a case study needs in place? (_preflight.js) */
 R["GET preflight"] = async (req) => { await needUser(req, "admin"); return preflight.run(); };
 
+/* Each atlas keeps its comments under its own link slug, so one property's
+   reviewers never see another's. Kapture names its layouts plainly (op1/op2);
+   Flipkart's carry a property prefix. */
+const FEEDBACK_SLUG = (p) => p === 'kapture' ? 'kapture-whitefield' : 'flipkart-andheri';
 R['POST layout-feedback'] = async (req,res,b) => {
-  const options={'privilon':['260','280','301'],'corporate-avenue':['266','281','373'],'723-avenue':['252','284','300']};
+  const options={'privilon':['260','280','301'],'corporate-avenue':['266','281','373'],'723-avenue':['252','284','300'],'kapture':['op1','op2']};
   const prefix={'privilon':'privilon','corporate-avenue':'corporate','723-avenue':'723'}[b.property];
-  if(!Array.isArray(options[b.property]) || !options[b.property].some(n=>b.variant===prefix+'-'+n))fail(400,'Unknown layout.');
+  const known = b.property === 'kapture'
+    ? options.kapture.includes(b.variant)
+    : Array.isArray(options[b.property]) && options[b.property].some(n=>b.variant===prefix+'-'+n);
+  if(!known)fail(400,'Unknown layout.');
   if(typeof b.reviewer!=='string'||!b.reviewer.trim()||b.reviewer.length>100)fail(400,'Enter your name.');
   for(const key of ['room','floor','roomId','note'])if(typeof b[key]!=='string'||!b[key].trim()||b[key].length>(key==='note'?2000:160))fail(400,'Invalid feedback.');
-  await store.insert('broker_submissions',{link_slug:'flipkart-andheri',property_id:b.property,kind:'update',broker_name:b.reviewer.trim(),payload:{type:'layout-feedback',variant:b.variant,floor:b.floor,roomId:b.roomId,room:b.room},source_note:[b.variant,b.floor,b.room].join(' · '),note:b.note.trim()});
+  await store.insert('broker_submissions',{link_slug:FEEDBACK_SLUG(b.property),property_id:b.property,kind:'update',broker_name:b.reviewer.trim(),payload:{type:'layout-feedback',variant:b.variant,floor:b.floor,roomId:b.roomId,room:b.room},source_note:[b.variant,b.floor,b.room].join(' · '),note:b.note.trim()});
   return {saved:true};
 };
 R['GET layout-feedback'] = async (req,res,b,url) => {
   const property = clip(url.get('property') || '', 60), variant = clip(url.get('variant') || '', 60), roomId = clip(url.get('roomId') || '', 160);
   if (!property || !variant) fail(400, 'Property and layout are required.');
-  const rows = await store.select('broker_submissions', { eq: { link_slug: 'flipkart-andheri', property_id: property }, order: 'created_at.desc', limit: 200 });
+  const rows = await store.select('broker_submissions', { eq: { link_slug: FEEDBACK_SLUG(property), property_id: property }, order: 'created_at.desc', limit: 200 });
   return { comments: rows.filter(r => r.payload?.type === 'layout-feedback' && r.payload?.variant === variant && (!roomId || r.payload?.roomId === roomId)).map(r => ({ name:r.broker_name || 'Reviewer', room:r.payload.room, roomId:r.payload.roomId, floor:r.payload.floor, note:r.note, createdAt:r.created_at })) };
 };
 /* ------------------------------------------------------------ handler --- */
