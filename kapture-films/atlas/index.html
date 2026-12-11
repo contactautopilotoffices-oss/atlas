@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Autopilot Atlas · Kapture, second floor</title>
+<style>
+:root{--bg:#E9E7E2;--paper:#FAFAF7;--ink:#19252C;--sub:#536169;--mute:#69747B;--line:#DFE4E5;--accent:#2563EB;--soft:#EDF3FF;--kapture:#E33C40;--side:380px;--shadow:0 12px 36px rgba(17,35,47,.10),0 1px 3px rgba(17,35,47,.04)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:13px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid #9dbbff;outline-offset:1px}
+.glass{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px}
+.k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:600}
+#plan{position:fixed;inset:0;background:var(--bg)}
+#svgwrap{position:absolute;left:0;top:150px;bottom:44px;right:var(--side);touch-action:none;cursor:grab}
+#svgwrap.drag{cursor:grabbing}
+#svgwrap{overflow:hidden;contain:strict}
+#svg{position:absolute;left:-30%;top:-30%;width:160%;height:160%;display:block;will-change:transform}   /* 30% overscan each side: OV in js/plan.js */
+#top{position:absolute;left:20px;top:20px;right:calc(var(--side) + 20px);z-index:2;display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;pointer-events:none}
+#top>*{pointer-events:auto}
+#ptop{padding:10px 16px}
+#ptop .eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--kapture)}
+#ptop h2{margin:1px 0 0;font-size:20px;line-height:1.2;font-weight:650}
+#back,#psub{display:none}
+#options{display:flex;gap:6px;padding:6px}
+#options button{min-width:110px;min-height:44px;padding:6px 16px;border-radius:11px;font-weight:600;color:var(--sub)}
+#options button[aria-pressed=true]{background:var(--ink);color:#fff}
+#headline{flex-basis:100%;margin:0;font-size:15px;font-weight:550;pointer-events:none}
+.help{position:absolute;left:20px;bottom:14px;color:var(--mute);font-size:12px}
+#zoom{position:absolute;right:calc(var(--side) + 16px);bottom:16px;z-index:2;display:flex;gap:6px}
+#zoom button{width:44px;height:44px;border-radius:12px;font-size:18px;font-weight:700}
+#side{position:absolute;right:0;top:0;bottom:0;width:var(--side);background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.inspector-heading{padding:20px 20px 12px;border-bottom:1px solid var(--line)}
+.inspector-heading h2{margin:2px 0;font-size:20px;font-weight:650}
+.inspector-heading p{margin:0;color:var(--sub)}
+#totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+#totals b{display:block;font-size:24px;line-height:1.05;font-weight:650;font-variant-numeric:tabular-nums}
+#totals span{display:block;font-size:11px;line-height:1.3;color:var(--sub);margin-top:3px}
+#totals .area{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+#totals .area span{margin:0;font-size:12px}
+#totals .area em{grid-column:1/-1;font-style:normal;font-size:11.5px;line-height:1.4;color:var(--mute);margin-top:4px}
+#mode{display:flex;gap:4px;margin:14px 20px 6px;padding:4px;background:#F4F5F3;border-radius:12px}
+#mode button{flex:1;min-height:40px;border-radius:9px;font-weight:600;color:var(--sub)}
+#mode button.on{background:#fff;color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#sel{padding:14px 20px;border-bottom:1px solid var(--line);display:none;max-height:38%;overflow:auto}
+#sel.on{display:block}
+#sel h3{margin:0;font-size:17px;line-height:1.3;display:flex;align-items:center;gap:9px}
+#sel h3 i{width:14px;height:14px;border-radius:4px;flex:none}
+#sel .big{margin:8px 0 0}#sel .big b{font-size:28px;font-weight:650;margin-right:6px}#sel .big span{color:var(--sub)}
+#sel .note{font-size:12.5px;margin-top:8px;padding:9px 11px;border:1px solid #ecd9b8;background:#fdf7ec;border-radius:10px;line-height:1.5}
+.list-columns{display:flex;justify-content:space-between;padding:8px 20px 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+#list{flex:1;overflow:auto;padding:2px 12px 12px;scrollbar-width:thin}
+#list .row{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;text-align:left;padding:7px 8px;border-radius:9px}
+#list .row:hover{background:#F4F5F3}#list .row.cur{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+#list .row i{width:12px;height:12px;border-radius:3px;flex:none}#list .row span{font-weight:550}
+#list .row em{margin-left:auto;font-style:normal;font-weight:650;font-variant-numeric:tabular-nums}
+#list .grp{padding:14px 8px 4px}
+#foot{padding:9px 20px 12px;font-size:11px;color:var(--mute);border-top:1px solid var(--line)}
+.z{cursor:pointer;transition:opacity .16s}.z path.f{transition:fill-opacity .16s}
+svg text{font-family:Inter,system-ui,sans-serif;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:820px){
+  #svgwrap{right:0;top:150px;bottom:52%}
+  #top{right:12px;left:12px;top:12px;gap:8px}#headline{font-size:12.5px}
+  #side{left:0;width:auto;top:48%;border-left:0;border-top:1px solid var(--line)}
+  .inspector-heading{padding:10px 16px}.inspector-heading p,.inspector-heading h2,.inspector-heading .k,.help{display:none}
+  #totals{margin-top:0}#totals .area{margin-top:2px;padding-top:6px}#totals .area em{display:none}#zoom{right:12px;bottom:calc(52% + 8px)}#mode{margin:8px 16px 4px}
+}
+</style>
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/comments.css">
+</head>
+<body>
+<div id="land" role="dialog" aria-modal="true" aria-label="Autopilot × Kapture: Pardhanani Wilshire III, second floor" hidden>
+  <div class="lx-bg" aria-hidden="true"><img alt=""><span class="lx-bg-shade"></span></div>
+  <header class="lx-bar">
+    <div class="lx-lockup" role="img" aria-label="Autopilot × Kapture"><img class="lx-ap" src="img/brand/autopilot-white.svg" alt="" width="349" height="41" draggable="false"><span class="lx-x" aria-hidden="true">×</span><img class="lx-kp" src="img/brand/kapture-logo-white.png" alt="" width="1527" height="351" draggable="false"></div>
+    <button type="button" class="lx-sound"></button>
+  </header>
+  <span class="lx-tag" hidden>Proposed · reception render</span>
+  <section class="lx-open">
+    <div class="lx-copy">
+      <p class="lx-eyebrow"><i class="lx-dot" aria-hidden="true"></i>Whitefield · ITPL Main Road · Second floor</p>
+      <h1 class="lx-h1">Pardhanani Wilshire III.<br><span>Let’s plan it together.</span></h1>
+      <p class="lx-lede">Two proposed layouts for Kapture’s second floor, drawn from the architect’s plans. Open either one, click any zone, and leave a note the whole team can see.</p>
+      <div class="lx-cta-row"><button type="button" class="lx-btn lx-play"><span class="lx-play-icon"></span>Play the film</button><span class="lx-meta">A short film, then the layouts</span></div>
+    </div>
+    <div class="lx-list"><ol aria-label="The layouts">
+      <li><button type="button" data-o="op1"><span>01</span><b>Option 1</b><i>491 seats</i></button></li>
+      <li><button type="button" data-o="op2"><span>02</span><b>Option 2</b><i>502 seats</i></button></li>
+    </ol><small>Both layouts are proposed</small></div>
+  </section>
+  <section class="lx-film" hidden aria-label="Film">
+    <video class="lx-video" playsinline preload="none"></video>
+    <button type="button" class="lx-film-btn"></button>
+    <button type="button" class="lx-btn lx-skip" hidden>Skip film</button>
+    <div class="lx-progress" aria-hidden="true"><i></i></div>
+  </section>
+</div>
+<div id="plan" class="on">
+  <div id="svgwrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div id="top">
+    <div id="ptop" class="glass"><button id="back" tabindex="-1">Back</button><div class="eyebrow">Autopilot Atlas · Kapture · Second floor</div><h2 id="ptitle">Loading…</h2><small id="psub"></small></div>
+    <div id="options" class="glass" role="group" aria-label="Layout option">
+      <button data-o="op1">Option 1</button><button data-o="op2">Option 2</button>
+    </div>
+    <p id="headline"></p>
+  </div>
+  <div class="help">Drag to pan · Scroll to zoom · Click a space · Keys 1 and 2 switch option</div>
+  <div id="zoom"><button class="glass" id="zin" aria-label="Zoom in">+</button><button class="glass" id="zout" aria-label="Zoom out">−</button><button class="glass" id="zfit" aria-label="Fit the whole floor">⤢</button></div>
+  <div id="side">
+    <div class="inspector-heading"><div class="k">Plan explorer</div><h2>The floor, by zone</h2><p></p><div id="totals"></div></div>
+    <div id="mode"><button data-m="req" class="on">Zones</button><button data-m="inv">Rooms</button></div>
+    <div id="sel"></div>
+    <div id="cm" hidden></div>
+    <div class="list-columns" aria-hidden="true"><span>Space</span><span>Seats</span></div>
+    <div id="list"></div>
+    <div id="foot"></div>
+  </div>
+</div>
+<script type="module" src="js/landing.js"></script>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/comments.js"></script>
+</body>
+</html>
