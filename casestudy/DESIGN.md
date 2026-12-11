@@ -31,6 +31,8 @@ is public.
 - Every chart or table is paired with a "What it means for us" box: two or
   three consequences, each one sentence, on the right or below.
 - Prose is plain spoken English. No em dashes. No marketing words.
+- No sentence appears twice on a page: a box the renderer writes leaves out
+  what the workbook's reading beside it already says.
 - One row of points, alone or with its row of figures, sits between two
   hairlines as one band of the page. A point's text starts with a capital
   even when the workbook writes it in lower case (display only).
