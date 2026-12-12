@@ -31,6 +31,11 @@ is public.
 - Every chart or table is paired with a "What it means for us" box: two or
   three consequences, each one sentence, on the right or below.
 - Prose is plain spoken English. No em dashes. No marketing words.
+- No sentence appears twice on a page: a box the renderer writes leaves out
+  what the workbook's reading beside it already says.
+- One row of points, alone or with its row of figures, sits between two
+  hairlines as one band of the page. A point's text starts with a capital
+  even when the workbook writes it in lower case (display only).
 
 ## Charts
 
@@ -41,6 +46,17 @@ is public.
 - One accent colour for "ours", greys and muted blues for the market.
 - A projection is visibly different (dashed or lighter), and the legend or
   label says so.
+- Floating ranges (bars that do not start at zero) carry a faint scale at
+  round values, since they have no baseline to compare against.
+- Every value scale steps in round values (1, 2, 2.5 or 5 times a power of
+  ten), never in equal fifths of the data. A line chart's value label sits
+  on the side of its point away from its neighbours, never on the line.
+- Bars that are compared stand on one shared baseline, and their heights
+  are proportional to the value (no fixed offset); labels or name lists
+  hang below the baseline, never push a bar up.
+- A label at the end of a bar stays inside the chart: the chart keeps room
+  for its longest label. A segment too narrow for its value prints it just
+  under the bar; a value is never dropped.
 
 ## Tables
 
@@ -66,12 +82,27 @@ For each page, from its PNG:
 The daily review keeps this list current: it adds what it finds, removes
 what it fixes, and fixes the worst one to three first.
 
-- Occupancy page: the threshold labels (running costs covered, every cost
-  covered, with ads) and the "most rivals" box collide above the bar.
-- Several pages end in the top half (levers, risks, infrastructure, the
-  pipeline pages, the price ladder): the content does not use the height.
-- Market point pages with a single chart leave the chart small and the
-  right column sparse.
-- "How full rival centres run": the operator names under the bars are dense
-  and hard to read.
-- The wider corridor tables wrap occupancy onto two lines.
+- Table pages open their rows to use spare height (casestudy/index.html,
+  fitTables, up to 6 mm a row) once a tenth of the page is free under the
+  table, so the decision page and the options and costing tables now reach
+  the foot; levers (six rows) still reads airy rather than full.
+- Getting there (page 12): rows may open up to 10 mm under a foot box now,
+  but four short rows a table still leave a narrow band above the box.
+- The buildings side by side (page 11): the table now runs the page width at
+  body size with its boxes in a row at the foot; with a two-line source, the
+  boxes sit close to it.
+- Side columns of a table page: two boxes read as two panels (the first
+  grows to meet the second), and a short first box now sets its text up to
+  2.4 pt larger before it adds height; levers and the decision read still
+  keep some space at the foot of that box. A single side box (recent deals,
+  managed offices next door) is now set larger too, but is not stretched, so
+  the column under it stays open beside a long table. A bare figure over its
+  box (operators opening) keeps the two together at the top instead of
+  stretching the figure; the column under them stays open too.
+- Point grids of two rows (key infrastructure, why it works, pipelines 2 to
+  5) now open each point on a hairline with the text a size up, so the rows
+  read as bands; short points still leave space under the first row.
+- Openers with no figures (07 in the Andheri workbook) set the title low
+  like a part title; with no photograph, the band now carries a faint plan
+  grid and the section number large in outline. A real photograph would
+  still read better.
