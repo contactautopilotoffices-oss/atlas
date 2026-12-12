@@ -40,3 +40,7 @@ airoli-rtp/experience/tests/
 .env.andheri.local
 Andheri Property Visits */
 andheri-video-edit/
+
+# Kapture atlas: ship the page, not its notes or the local dev server
+kapture-films/atlas/*.md
+kapture-films/atlas/tools/
