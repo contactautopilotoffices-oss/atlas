@@ -48,6 +48,9 @@ is public.
   label says so.
 - Floating ranges (bars that do not start at zero) carry a faint scale at
   round values, since they have no baseline to compare against.
+- Every value scale steps in round values (1, 2, 2.5 or 5 times a power of
+  ten), never in equal fifths of the data. A line chart's value label sits
+  on the side of its point away from its neighbours, never on the line.
 - Bars that are compared stand on one shared baseline, and their heights
   are proportional to the value (no fixed offset); labels or name lists
   hang below the baseline, never push a bar up.

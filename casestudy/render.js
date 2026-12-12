@@ -80,15 +80,23 @@
     var lo = opts.min != null ? opts.min : Math.min.apply(null, vals), hi = opts.max != null ? opts.max : Math.max.apply(null, vals);
     if (hi === lo) hi = lo + 1;
     var pad = (hi - lo) * 0.15; lo = opts.min != null ? lo : lo - pad; hi += pad;
+    /* gridlines at round values (1, 2, 2.5 or 5 times a power of ten); the scale snaps to them */
+    var raw = (hi - lo) / 5, mag = Math.pow(10, Math.floor(Math.log10(raw))), tick = 10 * mag;
+    [1, 2, 2.5, 5].some(function (m) { if (m * mag >= raw) { tick = m * mag; return true; } return false; });
+    if (opts.min == null) lo = Math.floor(lo / tick) * tick;
+    if (opts.max == null) hi = Math.ceil(hi / tick) * tick;
     /* the end points sit inset, so their value labels clear the y-axis labels */
     var inset = 16, X = function (i) { return pl + (pts.length === 1 ? (w - pl - pr) / 2 : inset + i * (w - pl - pr - 2 * inset) / (pts.length - 1)); };
     var Y = function (v) { return pt + (h - pt - pb) * (1 - (v - lo) / (hi - lo)); };
-    var out = "", g = 4;
-    for (var i = 0; i <= g; i++) { var yv = lo + (hi - lo) * i / g; out += '<line class="grid" x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(yv) + '" y2="' + Y(yv) + '"/><text class="ax" x="' + (pl - 4) + '" y="' + (Y(yv) + 2.5) + '" text-anchor="end">' + (opts.fmt || String)(yv) + "</text>"; }
+    var out = "";
+    for (var k = Math.ceil(lo / tick - 1e-9); k * tick <= hi + 1e-9; k++) { var yv = Number((k * tick).toPrecision(12)); out += '<line class="grid" x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(yv) + '" y2="' + Y(yv) + '"/><text class="ax" x="' + (pl - 4) + '" y="' + (Y(yv) + 2.5) + '" text-anchor="end">' + (opts.fmt || String)(yv) + "</text>"; }
     out += '<polyline fill="none" stroke="' + (opts.color || COLORS[0]) + '" stroke-width="2" points="' + pts.map(function (p, i) { return X(i) + "," + Y(p.value); }).join(" ") + '"/>';
     pts.forEach(function (p, i) {
       out += '<circle cx="' + X(i) + '" cy="' + Y(p.value) + '" r="3" fill="' + (opts.color || COLORS[0]) + '"/>';
-      out += '<text class="val" x="' + X(i) + '" y="' + (Y(p.value) - 6) + '" text-anchor="middle">' + esc((opts.fmt || String)(p.value)) + "</text>";
+      /* the value sits on the side away from its neighbours: under a dip, over a peak, never on the line */
+      var nb = [pts[i - 1], pts[i + 1]].filter(Boolean).map(function (q) { return q.value; });
+      var below = nb.length && p.value < nb.reduce(function (a, b2) { return a + b2; }, 0) / nb.length;
+      out += '<text class="val" x="' + X(i) + '" y="' + (below ? Y(p.value) + 13 : Y(p.value) - 6) + '" text-anchor="middle">' + esc((opts.fmt || String)(p.value)) + "</text>";
       out += '<text class="ax" x="' + X(i) + '" y="' + (h - 6) + '" text-anchor="middle">' + esc(p.label) + "</text>";
     });
     return svg(w, h, out);
