@@ -432,7 +432,9 @@
       var chartFor = function (key, big) {
         /* big: true for the page's only chart; a number for a row of that many charts, sized so
            every chart's type lands at about the same printed size */
-        var sz = big === true ? { w: 820, h: 280 } : big === 2 ? { w: 440, h: 230 } : big ? { w: 300, h: 225 } : {};
+        /* the width sets the type size; the height is taller than the width needs, so a row of
+           charts reaches down to the reading at the foot instead of leaving a band above it */
+        var sz = big === true ? { w: 820, h: 280 } : big === 2 ? { w: 440, h: 285 } : big ? { w: 300, h: 270 } : {};
         var pts = series(key); if (!pts.length) return "";
         var title = { vacancy: "Vacancy", rent: "Average rent · " + sym + " a sq ft a month", topBand: "Office rent, top Grade-A buildings · " + sym + " a sq ft a month · dashed = projection", flexSeats: "Flex seats leased, first half of each year", operatorOccupancy: "Settled centres are this full", absorptionShare: "Share of net absorption" }[key] || key;
         var body;
