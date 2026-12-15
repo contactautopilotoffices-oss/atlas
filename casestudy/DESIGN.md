@@ -36,6 +36,8 @@ is public.
 - One row of points, alone or with its row of figures, sits between two
   hairlines as one band of the page. A point's text starts with a capital
   even when the workbook writes it in lower case (display only).
+- When each point in a row ends on a figure, the figures share one line,
+  whatever the length of the text above them.
 
 ## Charts
 

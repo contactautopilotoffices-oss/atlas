@@ -172,6 +172,11 @@ svg .grid{stroke:var(--line);stroke-width:.5}
 .body > .cols.lg + .kpis:has(+ .foot){border-bottom:1px solid var(--line);padding-bottom:6mm}
 /* a point's text reads as a sentence even when the workbook starts it in lower case */
 .pt > p:first-of-type::first-letter{text-transform:uppercase}
+/* a row of points that each end on a figure: the figures share one line,
+   whatever the length of the text above them */
+.cols.lg:has(> .pt > .kpi:last-child){align-items:stretch}
+.cols.lg > .pt:has(> .kpi:last-child){display:flex;flex-direction:column}
+.cols.lg > .pt > .kpi:last-child{flex:0 0 auto;margin-top:auto;padding-top:3mm}
 /* rows of points that share the page: each point opens on a hairline and
    reads a size up, so the rows read as bands of the page, not text over a hole */
 .pts.lg .pt{border-top:1px solid var(--line);padding-top:3.5mm}
