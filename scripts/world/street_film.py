@@ -49,6 +49,7 @@ CLIP = "--clip" in A
 RES = [int(v) for v in (arg("--res", 2) or ([960, 540] if CLIP else [1280, 720]))]
 SAMPLES = int(arg("--samples", d="24" if CLIP else "64"))
 FRAMES = int(arg("--frames", d="120")); FPS = int(arg("--fps", d="24"))
+VIEW = arg("--view")          # aerial | plan: look at the whole built area from above instead of the street
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RG = json.load(open(os.path.join(HERE, "regions", "bkc.json")))
@@ -555,11 +556,11 @@ def run(layer):
     global sc; sc = bpy.context.scene
     build(layer); world(layer)
     cloud_map = shadow_map = None
-    if layer >= 3: cloud_map, cloud_noise = add_clouds()
+    if layer >= 3 and not VIEW: cloud_map, cloud_noise = add_clouds()
     if layer >= 4:
         add_sun()
-        if "--no-cloud-shadows" not in A: shadow_map = add_cloud_shadows()
-    if layer >= 5: add_air()
+        if "--no-cloud-shadows" not in A and not VIEW: shadow_map = add_cloud_shadows()
+    if layer >= 5 and not VIEW: add_air()
     cam = add_camera(); render_setup(layer)
     if "--inspect" in A:   # debugging: list the light and volume objects, render nothing
         from mathutils import Vector
@@ -568,6 +569,25 @@ def run(layer):
                 print(o.name, o.type, tuple(round(v, 1) for v in o.location), tuple(round(v) for v in o.scale),
                       "dir", tuple(round(v, 3) for v in o.matrix_world.to_3x3() @ Vector((0, 0, -1))),
                       [m.name for m in getattr(o.data, "materials", [])], getattr(o.data, "energy", ""), o.users_collection[0].name)
+        return
+    if VIEW:
+        from mathutils import Vector
+        if VIEW == "plan":     # straight down, orthographic, the whole 1.9 km circle
+            cam.data.type = "ORTHO"; cam.data.ortho_scale = 1950
+            cam.location = (MID[0], MID[1], 1500); cam.rotation_euler = (0, 0, 0)
+            # the street-film route, as a red stripe
+            r = LANE.buffer(4, cap_style="flat")
+            mesh_obj("route", [(x, y, 0.6) for x, y in sum((t for t in tris_of(r)), [])],
+                     [(i, i + 1, i + 2) for i in range(0, 3 * len(tris_of(r)), 3)],
+                     [mat_flat("route", (0.9, 0.05, 0.03), 0.5, emit=2.0)])
+        else:                  # oblique, from the south-west, like a drone shot
+            p, hd = cam_at(S0 + 40)
+            cam.data.lens = 28
+            cam.location = (MID[0] - 520, MID[1] - 760, 520)
+            d = Vector((MID[0], MID[1] + 120, 0)) - Vector(cam.location)
+            cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+        sc.render.filepath = os.path.join(OUT, f"{VIEW}.png")
+        bpy.ops.render.render(write_still=True); print("wrote", sc.render.filepath, flush=True)
         return
     if not CLIP:
         aim(cam, S0)
