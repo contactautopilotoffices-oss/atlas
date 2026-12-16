@@ -35,6 +35,11 @@ const content = [
   `window.MAPBOX_TOKEN = ${JSON.stringify(token)};`,
   `window.SUPABASE_URL = ${JSON.stringify(sbUrl)};`,
   `window.SUPABASE_ANON_KEY = ${JSON.stringify(sbKey)};`,
+  // Optional "Real 3D" tile keys. CESIUM_ION_TOKEN is a free Cesium ion token
+  // (OSM Buildings, and Google 3D via ion); GOOGLE_MAPS_API_KEY is a Map Tiles
+  // API key. Both are browser-side by design — restrict them to this domain.
+  `window.CESIUM_ION_TOKEN = ${JSON.stringify(process.env.CESIUM_ION_TOKEN || '')};`,
+  `window.GOOGLE_MAPS_API_KEY = ${JSON.stringify(process.env.GOOGLE_MAPS_API_KEY || '')};`,
   ''
 ].join('\n');
 

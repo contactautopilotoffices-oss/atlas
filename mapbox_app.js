@@ -328,6 +328,10 @@ window.__initMapboxApp = function() {
     // Interactions (click on extrusions)
     addInteractions();
 
+    // Real 3D city (deck.gl 3D Tiles: Cesium OSM Buildings / Google) — "🛰 Real 3D".
+    // Its buildings replace our grey context city while it is on.
+    if (window.AtlasGoogle3D) window.AtlasGoogle3D.attach(map, { hideLayers: ["context-buildings"] });
+
     // Property markers (teal dots) + name labels
     initDbMarkers();
 
