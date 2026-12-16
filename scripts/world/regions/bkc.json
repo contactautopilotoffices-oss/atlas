@@ -1,0 +1,7 @@
+{
+ "about": "BKC G Block, Mumbai: the street-film test box round The Capital, Naman Centre and Jio World Centre (scripts/world/street_film.py).",
+ "lng0": 72.8650, "lat0": 19.0640, "ky": 110950.0,
+ "clip": [72.8575, 19.0570, 72.8725, 19.0710],
+ "floor_h": 4.0, "ground_h": 5.0,
+ "towers": true, "max_h": 160
+}
