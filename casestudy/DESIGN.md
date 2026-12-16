@@ -59,6 +59,8 @@ is public.
 - A row of two or three charts is drawn taller than its width needs, so it
   reaches down to the reading at the foot; the width, and so the type size,
   stays the same.
+- A bar list that compares groups (our two buildings, then the rivals)
+  leaves a gap between the groups, so each reads as one block.
 - A label at the end of a bar stays inside the chart: the chart keeps room
   for its longest label. A segment too narrow for its value prints it just
   under the bar; a value is never dropped.
@@ -104,6 +106,9 @@ what it fixes, and fixes the worst one to three first.
   the column under it stays open beside a long table. A bare figure over its
   box (operators opening) keeps the two together at the top instead of
   stretching the figure; the column under them stays open too.
+- One seat (page 7): the bar groups now fill more of the page, but the
+  chart is capped at 104 mm and the figures and reading beside it are
+  short, so a band remains at the foot.
 - Point grids of two rows (key infrastructure, why it works, pipelines 2 to
   5) now open each point on a hairline with the text a size up, so the rows
   read as bands; short points still leave space under the first row.

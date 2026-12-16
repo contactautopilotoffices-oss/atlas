@@ -144,11 +144,16 @@
   function hbars(rows, opts) {
     /* rows: [{label, value, color, note}] horizontal, sorted as given */
     opts = opts || {};
-    var w = opts.w || 300, rowH = opts.rowH || 14, pl = opts.pl || 90, pr = 50, h = rows.length * rowH + 4;
+    /* a row may open a new group with a gap before it, so groups read apart */
+    var w = opts.w || 300, rowH = opts.rowH || 14, pl = opts.pl || 90, pr = 50;
+    var gaps = rows.reduce(function (t, r) { return t + (r.gapBefore || 0); }, 0), h = rows.length * rowH + gaps + 4;
     var hi = opts.max || Math.max.apply(null, rows.map(function (r) { return r.value; })) * 1.05;
     var out = "";
+    var yAt = 2;
     rows.forEach(function (r, i) {
-      var y = 2 + i * rowH, bw = (w - pl - pr) * (r.value / hi);
+      yAt += r.gapBefore || 0;
+      var y = yAt, bw = (w - pl - pr) * (r.value / hi);
+      yAt += rowH;
       out += '<text class="lbl" x="' + (pl - 5) + '" y="' + (y + rowH * 0.68) + '" text-anchor="end">' + esc(r.label) + "</text>";
       out += '<rect x="' + pl + '" y="' + (y + 2) + '" width="' + Math.max(0, bw) + '" height="' + (rowH - 5) + '" fill="' + (r.color || COLORS[0]) + '" rx="1.5"/>';
       out += '<text class="val" x="' + (pl + bw + 4) + '" y="' + (y + rowH * 0.68) + '">' + esc(r.note || (opts.fmt || String)(r.value)) + "</text>";
@@ -387,14 +392,14 @@
       d.add({ hdr: h, src: src(b, "earns"), body: "<h2>What each floor must earn, and what it keeps</h2><div class='chart-big'><div class='t tiny mut' style='letter-spacing:.1em;text-transform:uppercase'>Every month, every seat sold · " + sym + " lakh</div>" + stacked(rows, segs, { w: 820, fmt: function (v) { return v.toFixed(2); }, axisFmt: function (v) { return Math.round(v); } }) + "</div><div class='foot cols' style='grid-template-columns:repeat(" + (c.options.length + 1) + ",1fr);flex:0 0 auto;align-items:stretch'>" + earnsCards + means(b, "earns", copy(b, "earns").length ? [] : earnsAuto) + "</div>" });
       /* one seat */
       var seatRows = []; c.options.forEach(function (x) {
-        seatRows.push({ label: x.name + " · sheet price", value: x.price, color: COLORS[0], note: R(x.price) });
+        seatRows.push({ label: x.name + " · sheet price", value: x.price, color: COLORS[0], note: R(x.price), gapBefore: seatRows.length ? 10 : 0 });
         seatRows.push({ label: "+ ads, " + L(x.inputs.adsPerMonth) + " a month", value: x.withAds.price, color: COLORS[1], note: R(x.withAds.price) });
         seatRows.push({ label: "+ " + pc(x.inputs.brokeragePct) + " brokerage", value: x.withBrokerage.price, color: COLORS[3], note: R(x.withBrokerage.price) });
       });
       var rivalsAll = (b.rivals || []).filter(function (r) { return isFinite(r.price); });
-      if (rivalsAll.length) { seatRows.push({ label: "Rival middle", value: median(rivalsAll.map(function (r) { return r.price; })), color: "#8a7a6c", note: R(median(rivalsAll.map(function (r) { return r.price; }))) }); rivalsAll.filter(function (r) { return r.sameBuilding || r.near; }).slice(0, 3).forEach(function (r) { seatRows.push({ label: r.operator + (r.sameBuilding ? ", inside " + byOpt(c, r.sameBuilding).name : r.building ? ", " + r.building : ""), value: r.price, color: "#8a7a6c", note: R(r.price) }); }); }
+      if (rivalsAll.length) { seatRows.push({ label: "Rival middle", value: median(rivalsAll.map(function (r) { return r.price; })), color: "#8a7a6c", note: R(median(rivalsAll.map(function (r) { return r.price; }))), gapBefore: 10 }); rivalsAll.filter(function (r) { return r.sameBuilding || r.near; }).slice(0, 3).forEach(function (r) { seatRows.push({ label: r.operator + (r.sameBuilding ? ", inside " + byOpt(c, r.sameBuilding).name : r.building ? ", " + r.building : ""), value: r.price, color: "#8a7a6c", note: R(r.price) }); }); }
       var seatAuto = []; if (rivalsAll.length) c.options.forEach(function (x) { var above = rivalsAll.filter(function (r) { return r.price < x.price; }).length; seatAuto.push("At " + R(x.price) + ", " + x.name + " prices above " + above + " of the " + rivalsAll.length + " rival centres."); });
-      d.add({ hdr: h, src: src(b, "seat"), body: "<h2>What one seat costs us, and what we must charge</h2><div class='cols c32'><div class='chart-big'><div class='t tiny mut' style='letter-spacing:.1em;text-transform:uppercase'>One seat, one month · " + sym + "</div>" + hbars(seatRows, { pl: 150, w: 420, rowH: 19, fmt: R }) + "</div><div><div class='kpis' style='margin:0 0 4mm'>" + c.options.map(function (x) { return kpi(pc(x.rentShareOfPrice), "of every " + x.name + " seat goes straight to the landlord", "rent " + R(x.perSeat.rent) + " of " + R(x.price)); }).join("") + "</div>" + means(b, "seat", copy(b, "seat").length ? [] : seatAuto) + "</div></div>" });
+      d.add({ hdr: h, src: src(b, "seat"), body: "<h2>What one seat costs us, and what we must charge</h2><div class='cols c32'><div class='chart-big'><div class='t tiny mut' style='letter-spacing:.1em;text-transform:uppercase'>One seat, one month · " + sym + "</div>" + hbars(seatRows, { pl: 150, w: 420, rowH: 24, fmt: R }) + "</div><div><div class='kpis' style='margin:0 0 4mm'>" + c.options.map(function (x) { return kpi(pc(x.rentShareOfPrice), "of every " + x.name + " seat goes straight to the landlord", "rent " + R(x.perSeat.rent) + " of " + R(x.price)); }).join("") + "</div>" + means(b, "seat", copy(b, "seat").length ? [] : seatAuto) + "</div></div>" });
       /* occupancy */
       var occPts = [0.75, 0.8, 0.85, 0.9, 1].map(function (occ) { return { occ: occ }; });
       var occTable = "<table><thead><tr><th>How full</th>" + names.map(function (n) { return '<th class="n">' + esc(n) + "</th>"; }).join("") + "</tr></thead><tbody>" + occPts.map(function (p) { return "<tr><td>" + pc(p.occ) + (Math.abs(p.occ - c.breakEven) < 0.03 ? " <span class='tiny mut'>break-even " + pc(c.breakEven) + "</span>" : "") + "</td>" + c.options.map(function (x) { var v = Costing.atOccupancy(x, p.occ); return '<td class="n" style="color:' + (v < 0 ? "var(--bad)" : "var(--ok)") + '">' + inr(v, { unit: "L", sign: true }) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
