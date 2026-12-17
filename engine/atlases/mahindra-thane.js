@@ -3,7 +3,7 @@ window.ATLAS = {
   "slug": "mahindra-thane",
   "path": "/mahindra-thane",
   "gate": {
-    "hash": "4967cbc760802e486c3f647d5d05c8deb5d86ba9792dede0bf1f9acd4ab13d7f"
+    "hash": "86a33a126e4076a57151f8f70de5e18e93cde200db32952277d940f4f62feddb"
   },
   "meta": {
     "title": "Mahindra Logistics · Thane",
