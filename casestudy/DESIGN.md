@@ -106,9 +106,9 @@ what it fixes, and fixes the worst one to three first.
   the column under it stays open beside a long table. A bare figure over its
   box (operators opening) keeps the two together at the top instead of
   stretching the figure; the column under them stays open too.
-- One seat (page 7): the bar groups now fill more of the page, but the
-  chart is capped at 104 mm and the figures and reading beside it are
-  short, so a band remains at the foot.
+- One seat (page 7): the chart now fills its column (a big chart may take
+  up to 122 mm), but the figures and reading beside it are short, so that
+  column leaves space at its foot.
 - Point grids of two rows (key infrastructure, why it works, pipelines 2 to
   5) now open each point on a hairline with the text a size up, so the rows
   read as bands; short points still leave space under the first row.
