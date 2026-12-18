@@ -293,7 +293,8 @@ function alignSides(deck) {
   Array.prototype.forEach.call(deck.querySelectorAll(".page .cols"), function (cols) {
     var main = cols.firstElementChild, side = cols.lastElementChild;
     if (!main || main === side || !side.children.length) return;
-    if (!(main.tagName === "TABLE" || main.querySelector(":scope > table"))) return;
+    /* beside a table or a big chart: the side column answers to the main block's height */
+    if (!(main.tagName === "TABLE" || main.querySelector(":scope > table") || main.matches(".chart-big"))) return;
     var last = side.lastElementChild, gap = main.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom;
     if (gap < 4) return;
     var page = cols.closest(".page");
