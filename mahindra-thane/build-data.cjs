@@ -60,7 +60,7 @@ const norm = (v) => String(v).trim().toUpperCase().replace(/[\s-]/g, '');
 // The access ID and password are never written here. Pass the password once as MAHINDRA_THANE_PASS to (re)generate
 // the gate hash; otherwise the hash already in the committed bundle is kept.
 const out = path.join(root, '../engine/atlases/mahindra-thane.js');
-const ACCESS_ID = 'MAHINDRA-THANE';
+const ACCESS_ID = 'AUTOPILOT-THANE';
 let gateHash = '';
 if (process.env.MAHINDRA_THANE_PASS) { gateHash = sha(norm(ACCESS_ID) + ':' + norm(process.env.MAHINDRA_THANE_PASS)); console.log('manifest passHash:', sha(norm(process.env.MAHINDRA_THANE_PASS))); }
 else if (fs.existsSync(out)) { const m = fs.readFileSync(out, 'utf8').match(/"hash":\s*"([0-9a-f]{64})"/); if (m) gateHash = m[1]; }

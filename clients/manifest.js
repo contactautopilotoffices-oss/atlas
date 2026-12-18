@@ -41,6 +41,6 @@ window.CLIENT_MANIFEST = {
   /* Mahindra Logistics, Thane office inventories: a 2D atlas on the engine,
      committed under /engine/atlases/mahindra-thane.js (mahindra-thane/build-data.cjs).
      Only the password's SHA-256 is stored. */
-  "MAHINDRA-THANE": { redirect: "/mahindra-thane", passHash: "e4edff73bd5773bcd429c277c39c3f20ca4584e2403f63b87c00cebf3d9c791a" },
+  "AUTOPILOT-THANE": { redirect: "/mahindra-thane", passHash: "64ea5fabc2b8b88e8ba357c5dd775c0dfdc5695a7c3acfbf2fb98d498df5e4bf" },
   "AP-ANDHERI":  { redirect: "/andheri/",   passHash: "99bfbf040ae947f9e5fa02a7378cc19adbb296e57e4ea9e1bd725d52a8031fd5" }
 };
