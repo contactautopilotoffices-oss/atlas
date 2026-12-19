@@ -286,6 +286,23 @@ function fitTables(deck) {
     }
   });
 }
+/* Tables side by side with the same number of rows (one per building, say):
+   each row takes the height of the tallest matching row, so the rows line
+   up across the page and the tables end together. Undone on overflow. */
+function syncTables(deck) {
+  Array.prototype.forEach.call(deck.querySelectorAll(".page .cols"), function (cols) {
+    var tables = Array.prototype.filter.call(cols.querySelectorAll(":scope > table, :scope > * > table"), function (t) { return !t.closest(".means"); });
+    if (tables.length < 2) return;
+    var rows = tables.map(function (t) { return Array.prototype.slice.call(t.querySelectorAll("tbody tr")); });
+    if (rows.some(function (r) { return r.length !== rows[0].length; })) return;
+    var page = cols.closest(".page");
+    for (var i = 0; i < rows[0].length; i++) {
+      var hmax = Math.max.apply(null, rows.map(function (r) { return r[i].getBoundingClientRect().height; }));
+      rows.forEach(function (r) { r[i].style.height = hmax + "px"; });
+    }
+    if (page.scrollHeight > page.clientHeight + 1) rows.forEach(function (r) { r.forEach(function (tr) { tr.style.height = ""; }); });
+  });
+}
 /* After the rows are sized: beside a table, a side column of two or more
    boxes spreads them so the last one's foot is level with the table's foot.
    Undone on any page where that would overflow. */
@@ -348,6 +365,7 @@ function alignSides(deck) {
   if (!window.CASE) return;
   var out = CaseRender.render(window.CASE, document.getElementById("deck"));
   fitTables(document.getElementById("deck"));
+  syncTables(document.getElementById("deck"));
   alignSides(document.getElementById("deck"));
   document.title = (window.CASE.meta && window.CASE.meta.title) || "Case study";
   document.getElementById("bar-title").textContent = document.title;

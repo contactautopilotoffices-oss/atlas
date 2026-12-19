@@ -70,6 +70,9 @@ is public.
 - Numbers right-aligned in the mono face; text left. Totals ruled above.
 - Group headers in small caps in the accent colour.
 - A table that runs past the page is split, never shrunk below 7.5 pt.
+- Tables side by side with the same number of rows (one per building)
+  share row heights, so their rows line up across the page and the tables
+  end together.
 
 ## How the daily review scores a page
 
